@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Money">
+<meta name="theme-color" content="#000000">
+<title>Talking Money Counter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%;
+    background: #000;
+    color: #fff;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    overscroll-behavior: none;
+  }
+  .app {
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr minmax(0, 46%);
+    gap: 1.6vmin;
+    padding: max(1.6vmin, env(safe-area-inset-top)) 1.6vmin max(1.6vmin, env(safe-area-inset-bottom));
+  }
+
+  /* ---------- Total bar ---------- */
+  .top { display: grid; grid-template-columns: 1fr auto auto auto; gap: 1.6vmin; }
+  .total {
+    background: #111; border: 4px solid #fff; border-radius: 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.5vmin 3vmin; min-width: 0;
+  }
+  #total.long { font-size: clamp(30px, 7.5vmin, 90px); }
+  .total .label { font-size: clamp(18px, 4vmin, 44px); font-weight: 700; }
+  #total { font-size: clamp(40px, 10vmin, 120px); font-weight: 900; color: #FFD60A; white-space: nowrap; }
+  .ctl {
+    width: clamp(64px, 13vmin, 150px);
+    border: 4px solid #000; border-radius: 18px;
+    font-size: clamp(28px, 7vmin, 80px); font-weight: 900; font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .ctl small { font-size: clamp(11px, 2.2vmin, 24px); font-weight: 700; }
+  .undo  { background: #4FC3F7; color: #000; }
+  .say   { background: #4FC3F7; color: #000; }
+  .clear { background: #D50000; color: #fff; }
+
+  /* ---------- Pile ---------- */
+  .pile {
+    background: #0a1628; border: 4px solid #fff; border-radius: 18px;
+    padding: 1.6vmin; overflow-y: auto;
+    display: flex; flex-wrap: wrap; align-content: flex-start; gap: 1.6vmin;
+  }
+  .empty {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: clamp(20px, 4.5vmin, 48px); color: #ddd; text-align: center;
+  }
+  .card {
+    background: #12263f; border: 3px solid #4FC3F7; border-radius: 14px;
+    padding: 1vmin 1.6vmin; display: flex; align-items: center; gap: 1.6vmin;
+  }
+  .card.pop { animation: pop 0.35s ease-out; border-color: #FFD60A; }
+  @keyframes pop { 0% { transform: scale(0.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  .stack { position: relative; width: clamp(84px, 14vmin, 160px); height: clamp(56px, 9vmin, 100px); flex: none; }
+  .stack.sc { width: clamp(62px, 10vmin, 112px); }
+  .stack.sb { width: clamp(90px, 15vmin, 165px); }
+  .stack svg { position: absolute; }
+  .stack svg.c { width: clamp(42px, 7vmin, 80px); }
+  .stack svg.b { width: clamp(70px, 11.5vmin, 130px); }
+  .tally svg { height: clamp(20px, 3.4vmin, 36px); width: auto; }
+  @media (max-width: 600px) {
+    .top { grid-template-columns: repeat(3, 1fr); }
+    .total { grid-column: 1 / -1; padding: 0.5vmin 4vw; }
+    #total { font-size: clamp(36px, 13vw, 80px); }
+    #total.long { font-size: clamp(28px, 10vw, 64px); }
+    .ctl { width: auto; height: 56px; flex-direction: row; gap: 8px; font-size: 26px; }
+    .ctl small { font-size: 15px; }
+  }
+  .info { display: flex; flex-direction: column; gap: 0.4vmin; }
+  .cnt { font-size: clamp(20px, 3.8vmin, 42px); font-weight: 900; }
+  .sub { font-size: clamp(16px, 3vmin, 32px); font-weight: 800; color: #FFD60A; }
+  .tally { display: flex; align-items: center; gap: 4px; font-size: 22px; font-weight: 900; }
+
+  /* ---------- Money buttons ---------- */
+  .pad { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 1.6vmin; min-height: 0; }
+  .btn {
+    background: #12263f; color: #fff; border: 4px solid #fff; border-radius: 18px;
+    font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 1vmin 0.5vmin; gap: 0.6vmin; min-height: 0; overflow: hidden;
+  }
+  .btn .pic { flex: 1 1 auto; width: 92%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .btn .pic svg { width: 100%; height: 100%; }
+  .btn .name { font-size: clamp(13px, 2.9vmin, 34px); font-weight: 800; line-height: 1.05; text-align: center; }
+  .btn .val  { font-size: clamp(16px, 3.8vmin, 44px); font-weight: 900; color: #FFD60A; line-height: 1; }
+
+  button { touch-action: manipulation; cursor: pointer; transition: transform 0.06s; outline: 5px solid transparent; }
+  button:active, button.pressed { transform: scale(0.94); outline: 6px solid #00E5FF; }
+</style>
+</head>
+<body>
+<!-- shared coin colors -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-copper" cx="38%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#F3B98A"/><stop offset="0.55" stop-color="#C46A35"/><stop offset="1" stop-color="#8A4420"/>
+    </radialGradient>
+    <radialGradient id="g-silver" cx="38%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#C9CED4"/><stop offset="1" stop-color="#8B9299"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div class="app">
+  <div class="top">
+    <div class="total" aria-live="polite">
+      <span class="label">Total</span>
+      <span id="total">$0.00</span>
+    </div>
+    <button class="ctl undo"  data-k="undo"  aria-label="Take one away">↩<small>Undo</small></button>
+    <button class="ctl say"   data-k="say"   aria-label="Say the total">🔊<small>Total</small></button>
+    <button class="ctl clear" data-k="clear" aria-label="Clear">C<small>Clear</small></button>
+  </div>
+
+  <div class="pile" id="pile"></div>
+
+  <div class="pad" id="pad"></div>
+</div>
+
+<script>
+  // ---- Settings you can tweak ----
+  const SPEECH_RATE = 0.9;   // 0.5 = slow, 1 = normal
+
+  // mm = real coin diameter, so the drawings keep true relative sizes
+  const MONEY = [
+    { id: 'penny',   name: 'Penny',   cents: 1,     coin: true, mm: 19.05, metal: 'copper', reeded: false },
+    { id: 'nickel',  name: 'Nickel',  cents: 5,     coin: true, mm: 21.21, metal: 'silver', reeded: false },
+    { id: 'dime',    name: 'Dime',    cents: 10,    coin: true, mm: 17.91, metal: 'silver', reeded: true  },
+    { id: 'quarter', name: 'Quarter', cents: 25,    coin: true, mm: 24.26, metal: 'silver', reeded: true  },
+    { id: 'one',     name: 'One Dollar',     cents: 100,   word: 'ONE',     accent: '#9FB39F' },
+    { id: 'five',    name: 'Five Dollars',   cents: 500,   word: 'FIVE',    accent: '#A98BD6' },
+    { id: 'ten',     name: 'Ten Dollars',    cents: 1000,  word: 'TEN',     accent: '#F2A04E' },
+    { id: 'twenty',  name: 'Twenty Dollars', cents: 2000,  word: 'TWENTY',  accent: '#E9B48F' },
+    { id: 'fifty',   name: 'Fifty Dollars',  cents: 5000,  word: 'FIFTY',   accent: '#EC8DB2' },
+    { id: 'hundred', name: 'Hundred Dollars',cents: 10000, word: 'ONE HUNDRED', accent: '#5AA9E6' },
+  ];
+  const SPOKEN = {
+    penny: 'penny', nickel: 'nickel', dime: 'dime', quarter: 'quarter',
+    one: 'one dollar bill', five: 'five dollar bill', ten: 'ten dollar bill',
+    twenty: 'twenty dollar bill', fifty: 'fifty dollar bill', hundred: 'hundred dollar bill'
+  };
+
+  const counts = Object.fromEntries(MONEY.map(m => [m.id, 0]));
+  const history = [];
+  let total = 0;            // in cents (avoids rounding errors)
+  let lastSpoken = 'zero dollars';
+  let lastChanged = null;
+
+  // ---- Pictures ----
+  function shortLabel(m) { return m.coin ? m.cents + '¢' : '$' + (m.cents / 100); }
+
+  function coinSVG(m) {
+    const r = 46 * m.mm / 24.26;
+    const edge = m.metal === 'copper' ? '#6E3416' : '#5E656C';
+    const ink  = m.metal === 'copper' ? '#3B1A08' : '#1E2328';
+    const reed = m.reeded ? `<circle cx="50" cy="50" r="${r - 1}" fill="none" stroke="${edge}" stroke-width="2.5" stroke-dasharray="1.2 1.2"/>` : '';
+    return `<svg viewBox="0 0 100 100" role="img" aria-label="${m.name}">
+      <circle cx="50" cy="50" r="${r}" fill="url(#g-${m.metal})" stroke="${edge}" stroke-width="2"/>
+      ${reed}
+      <circle cx="50" cy="50" r="${r * 0.8}" fill="none" stroke="${edge}" stroke-opacity="0.45" stroke-width="1.5"/>
+      <text x="50" y="52" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif"
+            font-weight="900" font-size="${r * 0.62}" fill="${ink}">${m.cents}¢</text>
+    </svg>`;
+  }
+
+  function billSVG(m) {
+    const n = m.cents / 100;
+    const big = n >= 100 ? 24 : 30;
+    return `<svg viewBox="0 0 200 90" role="img" aria-label="${m.name} bill">
+      <rect x="1.5" y="1.5" width="197" height="87" rx="6" fill="#DCE8D2" stroke="#2E5A34" stroke-width="3"/>
+      <rect x="8" y="8" width="184" height="74" rx="3" fill="none" stroke="#2E5A34" stroke-width="1.5"/>
+      <rect x="146" y="8" width="16" height="74" fill="${m.accent}"/>
+      <ellipse cx="88" cy="44" rx="38" ry="30" fill="#F5F9F0" stroke="#2E5A34" stroke-width="2"/>
+      <text x="88" y="46" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif"
+            font-weight="900" font-size="${big}" fill="#1E3F26">$${n}</text>
+      <text x="14" y="25" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#2E5A34">${n}</text>
+      <text x="186" y="78" text-anchor="end" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#2E5A34">${n}</text>
+      <text x="88" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7.5"
+            letter-spacing="1.5" fill="#2E5A34">${m.word} DOLLAR${n === 1 ? '' : 'S'}</text>
+    </svg>`;
+  }
+  const pic = m => m.coin ? coinSVG(m) : billSVG(m);
+
+  function tallySVG(n) {
+    const shown = Math.min(n, 20);
+    const groups = Math.ceil(shown / 5);
+    let lines = '';
+    for (let g = 0; g < groups; g++) {
+      const base = g * 34, k = Math.min(5, shown - g * 5);
+      for (let i = 0; i < Math.min(k, 4); i++) {
+        const x = base + 5 + i * 7;
+        lines += `<line x1="${x}" y1="3" x2="${x}" y2="27"/>`;
+      }
+      if (k === 5) lines += `<line x1="${base}" y1="23" x2="${base + 30}" y2="7"/>`;
+    }
+    const w = Math.max(groups * 34, 1);
+    return `<span class="tally"><svg viewBox="0 0 ${w} 30">
+      <g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">${lines}</g></svg>${n > 20 ? '+' : ''}</span>`;
+  }
+
+  // ---- Money words & formatting ----
+  const fmt = c => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const fmtSub = c => c < 100 ? c + '¢' : fmt(c);
+  function valueWords(c) {
+    if (c < 100) return c === 1 ? '1 cent' : c + ' cents';
+    const d = c / 100;
+    return d === 1 ? '1 dollar' : d + ' dollars';
+  }
+  function totalWords(c) {
+    if (c === 0) return 'zero dollars';
+    const d = Math.floor(c / 100), r = c % 100, parts = [];
+    if (d) parts.push(d === 1 ? '1 dollar' : d + ' dollars');
+    if (r) parts.push(r === 1 ? '1 cent' : r + ' cents');
+    return parts.join(' and ');
+  }
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  // ---- Speech ----
+  let voice = null;
+  function pickVoice() {
+    const v = speechSynthesis.getVoices().filter(x => x.lang && x.lang.startsWith('en'));
+    voice = v.find(x => /Samantha|Google US English|Microsoft Aria|Microsoft Jenny/i.test(x.name)) || v[0] || null;
+  }
+  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function say(text) {
+    lastSpoken = text;
+    if (!('speechSynthesis' in window)) return;
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    speechSynthesis.resume();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = SPEECH_RATE;
+    u.lang = 'en-US';
+    if (voice) u.voice = voice;
+    speechSynthesis.speak(u);
+  }
+
+  // ---- Drawing the screen ----
+  const pileEl = document.getElementById('pile');
+  const totalEl = document.getElementById('total');
+
+  function render() {
+    totalEl.textContent = fmt(total);
+    totalEl.classList.toggle('long', total >= 100000);
+    const used = MONEY.filter(m => counts[m.id] > 0);
+    if (!used.length) {
+      pileEl.innerHTML = '<div class="empty">' +
+        ('speechSynthesis' in window ? 'Tap money to add it to the pile' : 'No voice here: open in Chrome or Safari') + '</div>';
+      return;
+    }
+    pileEl.innerHTML = used.map(m => {
+      const n = counts[m.id];
+      const layers = Array.from({ length: Math.min(n, 5) }, (_, i) =>
+        pic(m).replace('<svg ', `<svg class="${m.coin ? 'c' : 'b'}" style="left:${i * 7}px;top:${i * 5}px" `)).join('');
+      return `<div class="card${m.id === lastChanged ? ' pop' : ''}">
+        <div class="stack ${m.coin ? 'sc' : 'sb'}">${layers}</div>
+        <div class="info">
+          <div class="cnt">${m.coin ? shortLabel(m) : '$' + m.cents / 100} × ${n}</div>
+          ${tallySVG(n)}
+          <div class="sub">${fmtSub(n * m.cents)}</div>
+        </div>
+      </div>`;
+    }).join('');
+    const popped = pileEl.querySelector('.pop');
+    if (popped) popped.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  // Build the money buttons
+  document.getElementById('pad').innerHTML = MONEY.map(m => `
+    <button class="btn" data-k="${m.id}" aria-label="Add ${SPOKEN[m.id]}">
+      <span class="pic">${pic(m)}</span>
+      <span class="name">${m.coin ? m.name : '$' + m.cents / 100 + ' Bill'}</span>
+      <span class="val">${shortLabel(m)}</span>
+    </button>`).join('');
+
+  // ---- Actions ----
+  function press(k) {
+    const m = MONEY.find(x => x.id === k);
+    if (m) {
+      counts[m.id]++; total += m.cents; history.push(m.id); lastChanged = m.id;
+      render();
+      say(`${cap(SPOKEN[m.id])}. ${valueWords(m.cents)}. Total, ${totalWords(total)}.`);
+    } else if (k === 'undo') {
+      if (!history.length) { say('The pile is empty'); return; }
+      const id = history.pop(), um = MONEY.find(x => x.id === id);
+      counts[id]--; total -= um.cents; lastChanged = null;
+      render();
+      say(`Took away a ${SPOKEN[id]}. Total, ${totalWords(total)}.`);
+    } else if (k === 'say') {
+      say(`Total, ${totalWords(total)}.`);
+    } else if (k === 'clear') {
+      MONEY.forEach(x => counts[x.id] = 0); history.length = 0; total = 0; lastChanged = null;
+      render();
+      say('All clear. Zero dollars.');
+    }
+  }
+
+  // Speech needs a full tap ("click") on phones and tablets
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => { press(btn.dataset.k); btn.blur(); });
+    btn.addEventListener('pointerdown', () => btn.classList.add('pressed'));
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev =>
+      btn.addEventListener(ev, () => btn.classList.remove('pressed')));
+  });
+
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  document.addEventListener('dblclick', e => e.preventDefault());
+
+  render();
+</script>
+</body>
+</html>
