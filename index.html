@@ -25,65 +25,63 @@
     padding: max(1.6vmin, env(safe-area-inset-top)) 1.6vmin max(1.6vmin, env(safe-area-inset-bottom));
   }
 
-  /* ---------- Total bar ---------- */
-  .top { display: grid; grid-template-columns: 1fr auto auto auto; gap: 1.6vmin; }
+  /* ---------- Top bar ---------- */
+  .top { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 1.6vmin; }
   .total {
     background: #111; border: 4px solid #fff; border-radius: 18px;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 2vmin;
     padding: 0.5vmin 3vmin; min-width: 0;
   }
-  #total.long { font-size: clamp(30px, 7.5vmin, 90px); }
-  .total .label { font-size: clamp(18px, 4vmin, 44px); font-weight: 700; }
-  #total { font-size: clamp(40px, 10vmin, 120px); font-weight: 900; color: #FFD60A; white-space: nowrap; }
+  .total .label { font-size: clamp(18px, 3.6vmin, 40px); font-weight: 700; }
+  #total { font-size: clamp(36px, 8.5vmin, 104px); font-weight: 900; color: #FFD60A; white-space: nowrap; }
+  #total.long { font-size: clamp(28px, 6.5vmin, 80px); }
   .ctl {
-    width: clamp(64px, 13vmin, 150px);
+    width: clamp(62px, 11.5vmin, 130px);
     border: 4px solid #000; border-radius: 18px;
-    font-size: clamp(28px, 7vmin, 80px); font-weight: 900; font-family: inherit;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: clamp(26px, 6vmin, 70px); font-weight: 900; font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1;
   }
-  .ctl small { font-size: clamp(11px, 2.2vmin, 24px); font-weight: 700; }
-  .undo  { background: #4FC3F7; color: #000; }
-  .say   { background: #4FC3F7; color: #000; }
-  .clear { background: #D50000; color: #fff; }
+  .ctl small { font-size: clamp(11px, 2vmin, 22px); font-weight: 800; }
+  .blue  { background: #4FC3F7; color: #000; }
+  .red   { background: #D50000; color: #fff; }
+  .purple{ background: #B388FF; color: #000; }
 
-  /* ---------- Pile ---------- */
+  /* ---------- Pile / results ---------- */
   .pile {
     background: #0a1628; border: 4px solid #fff; border-radius: 18px;
     padding: 1.6vmin; overflow-y: auto;
     display: flex; flex-wrap: wrap; align-content: flex-start; gap: 1.6vmin;
   }
   .empty {
-    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 100%; display: flex; flex-direction: column; gap: 2vmin;
+    align-items: center; justify-content: center;
     font-size: clamp(20px, 4.5vmin, 48px); color: #ddd; text-align: center;
   }
+  .empty small { font-size: clamp(15px, 2.8vmin, 30px); color: #4FC3F7; }
+  .head { width: 100%; font-size: clamp(20px, 4.2vmin, 46px); font-weight: 900; }
+  .head span { color: #FFD60A; }
+  .note { width: 100%; font-size: clamp(14px, 2.6vmin, 28px); color: #4FC3F7; font-weight: 700; }
   .card {
     background: #12263f; border: 3px solid #4FC3F7; border-radius: 14px;
     padding: 1vmin 1.6vmin; display: flex; align-items: center; gap: 1.6vmin;
   }
   .card.pop { animation: pop 0.35s ease-out; border-color: #FFD60A; }
   @keyframes pop { 0% { transform: scale(0.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
-  .stack { position: relative; width: clamp(84px, 14vmin, 160px); height: clamp(56px, 9vmin, 100px); flex: none; }
+  .stack { position: relative; height: clamp(56px, 9vmin, 100px); flex: none; }
   .stack.sc { width: clamp(62px, 10vmin, 112px); }
   .stack.sb { width: clamp(90px, 15vmin, 165px); }
   .stack svg { position: absolute; }
   .stack svg.c { width: clamp(42px, 7vmin, 80px); }
   .stack svg.b { width: clamp(70px, 11.5vmin, 130px); }
-  .tally svg { height: clamp(20px, 3.4vmin, 36px); width: auto; }
-  @media (max-width: 600px) {
-    .top { grid-template-columns: repeat(3, 1fr); }
-    .total { grid-column: 1 / -1; padding: 0.5vmin 4vw; }
-    #total { font-size: clamp(36px, 13vw, 80px); }
-    #total.long { font-size: clamp(28px, 10vw, 64px); }
-    .ctl { width: auto; height: 56px; flex-direction: row; gap: 8px; font-size: 26px; }
-    .ctl small { font-size: 15px; }
-  }
   .info { display: flex; flex-direction: column; gap: 0.4vmin; }
   .cnt { font-size: clamp(20px, 3.8vmin, 42px); font-weight: 900; }
   .sub { font-size: clamp(16px, 3vmin, 32px); font-weight: 800; color: #FFD60A; }
   .tally { display: flex; align-items: center; gap: 4px; font-size: 22px; font-weight: 900; }
+  .tally svg { height: clamp(20px, 3.4vmin, 36px); width: auto; }
 
-  /* ---------- Money buttons ---------- */
+  /* ---------- Bottom pad ---------- */
   .pad { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(2, 1fr); gap: 1.6vmin; min-height: 0; }
+  .pad.make { grid-template-columns: repeat(6, 1fr); }
   .btn {
     background: #12263f; color: #fff; border: 4px solid #fff; border-radius: 18px;
     font-family: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -93,13 +91,54 @@
   .btn .pic svg { width: 100%; height: 100%; }
   .btn .name { font-size: clamp(13px, 2.9vmin, 34px); font-weight: 800; line-height: 1.05; text-align: center; }
   .btn .val  { font-size: clamp(16px, 3.8vmin, 44px); font-weight: 900; color: #FFD60A; line-height: 1; }
+  .key { background: #fff; color: #000; border: 4px solid #000; border-radius: 18px; font-family: inherit;
+         font-size: clamp(36px, 9vmin, 100px); font-weight: 900; }
+  .big { border: 4px solid #000; border-radius: 18px; font-family: inherit; font-weight: 900;
+         font-size: clamp(16px, 3.4vmin, 38px); display: flex; flex-direction: column; align-items: center;
+         justify-content: center; gap: 0.6vmin; line-height: 1.05; text-align: center; padding: 0.5vmin; }
+  .big .ico { font-size: clamp(28px, 6.5vmin, 72px); }
+  .big small { font-size: clamp(11px, 2.1vmin, 22px); font-weight: 800; }
+  .green { background: #00C853; color: #000; }
+
+  /* ---------- "Money I have" sheet ---------- */
+  .sheet {
+    position: fixed; inset: 0; background: #000; z-index: 10; display: none;
+    flex-direction: column; gap: 1.6vmin;
+    padding: max(2vmin, env(safe-area-inset-top)) 2vmin max(2vmin, env(safe-area-inset-bottom));
+  }
+  .sheet.open { display: flex; }
+  .sheet h1 { font-size: clamp(24px, 5vmin, 56px); }
+  .sheet p { font-size: clamp(14px, 2.6vmin, 28px); color: #ddd; }
+  .rows { flex: 1; overflow-y: auto; display: grid; grid-template-columns: 1fr; gap: 1.4vmin; align-content: start; }
+  .row { background: #12263f; border: 3px solid #fff; border-radius: 14px; padding: 1vmin 1.4vmin;
+         display: grid; grid-template-columns: clamp(56px, 10vmin, 110px) 1fr auto auto auto auto; align-items: center; gap: 1.2vmin; }
+  .row.off { opacity: 0.45; }
+  .row .rp svg { width: 100%; height: auto; max-height: clamp(40px, 7vmin, 80px); display: block; }
+  .row .rn { font-size: clamp(15px, 3vmin, 32px); font-weight: 800; }
+  .row .rv { min-width: 2.6em; text-align: center; font-size: clamp(18px, 3.6vmin, 40px); font-weight: 900; color: #FFD60A; }
+  .row button { width: clamp(44px, 8vmin, 84px); height: clamp(44px, 8vmin, 84px); border-radius: 12px;
+                border: 3px solid #000; font-size: clamp(22px, 4.6vmin, 50px); font-weight: 900; font-family: inherit; }
+  .row .any { font-size: clamp(13px, 2.5vmin, 26px); }
+  .sheetbar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.6vmin; }
+  .sheetbar button { min-height: clamp(56px, 10vmin, 110px); border-radius: 16px; border: 4px solid #000;
+                     font-size: clamp(15px, 3.2vmin, 34px); font-weight: 900; font-family: inherit; }
 
   button { touch-action: manipulation; cursor: pointer; transition: transform 0.06s; outline: 5px solid transparent; }
   button:active, button.pressed { transform: scale(0.94); outline: 6px solid #00E5FF; }
+
+  @media (min-width: 1200px) { .rows { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) {
+    .top { grid-template-columns: repeat(4, 1fr); }
+    .total { grid-column: 1 / -1; padding: 0.5vmin 4vw; }
+    #total { font-size: clamp(36px, 13vw, 80px); }
+    #total.long { font-size: clamp(28px, 10vw, 64px); }
+    .ctl { width: auto; height: 58px; font-size: 24px; }
+    .ctl small { font-size: 12px; }
+    .big small { display: none; }
+  }
 </style>
 </head>
 <body>
-<!-- shared coin colors -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <radialGradient id="g-copper" cx="38%" cy="35%" r="70%">
@@ -112,52 +151,60 @@
 </svg>
 
 <div class="app">
-  <div class="top">
-    <div class="total" aria-live="polite">
-      <span class="label">Total</span>
-      <span id="total">$0.00</span>
-    </div>
-    <button class="ctl undo"  data-k="undo"  aria-label="Take one away">↩<small>Undo</small></button>
-    <button class="ctl say"   data-k="say"   aria-label="Say the total">🔊<small>Total</small></button>
-    <button class="ctl clear" data-k="clear" aria-label="Clear">C<small>Clear</small></button>
-  </div>
-
+  <div class="top" id="top"></div>
   <div class="pile" id="pile"></div>
-
   <div class="pad" id="pad"></div>
+</div>
+
+<div class="sheet" id="sheet">
+  <h1>💵 Money I have</h1>
+  <p>"Any" means use as many as needed. Set a number to limit it, or "None" if you don't have that one.</p>
+  <div class="rows" id="rows"></div>
+  <div class="sheetbar">
+    <button class="blue"   data-k="availAll">Any of everything</button>
+    <button class="purple" data-k="availPile">Use my counting pile</button>
+    <button class="green"  data-k="availDone">Done ✓</button>
+  </div>
 </div>
 
 <script>
   // ---- Settings you can tweak ----
   const SPEECH_RATE = 0.9;   // 0.5 = slow, 1 = normal
+  const MAX_CENTS = 99999;   // biggest amount you can type: $999.99
 
-  // mm = real coin diameter, so the drawings keep true relative sizes
   const MONEY = [
     { id: 'penny',   name: 'Penny',   cents: 1,     coin: true, mm: 19.05, metal: 'copper', reeded: false },
     { id: 'nickel',  name: 'Nickel',  cents: 5,     coin: true, mm: 21.21, metal: 'silver', reeded: false },
     { id: 'dime',    name: 'Dime',    cents: 10,    coin: true, mm: 17.91, metal: 'silver', reeded: true  },
     { id: 'quarter', name: 'Quarter', cents: 25,    coin: true, mm: 24.26, metal: 'silver', reeded: true  },
-    { id: 'one',     name: 'One Dollar',     cents: 100,   word: 'ONE',     accent: '#9FB39F' },
-    { id: 'five',    name: 'Five Dollars',   cents: 500,   word: 'FIVE',    accent: '#A98BD6' },
-    { id: 'ten',     name: 'Ten Dollars',    cents: 1000,  word: 'TEN',     accent: '#F2A04E' },
-    { id: 'twenty',  name: 'Twenty Dollars', cents: 2000,  word: 'TWENTY',  accent: '#E9B48F' },
-    { id: 'fifty',   name: 'Fifty Dollars',  cents: 5000,  word: 'FIFTY',   accent: '#EC8DB2' },
-    { id: 'hundred', name: 'Hundred Dollars',cents: 10000, word: 'ONE HUNDRED', accent: '#5AA9E6' },
+    { id: 'one',     name: '$1 Bill',   cents: 100,   word: 'ONE',     accent: '#9FB39F' },
+    { id: 'five',    name: '$5 Bill',   cents: 500,   word: 'FIVE',    accent: '#A98BD6' },
+    { id: 'ten',     name: '$10 Bill',  cents: 1000,  word: 'TEN',     accent: '#F2A04E' },
+    { id: 'twenty',  name: '$20 Bill',  cents: 2000,  word: 'TWENTY',  accent: '#E9B48F' },
+    { id: 'fifty',   name: '$50 Bill',  cents: 5000,  word: 'FIFTY',   accent: '#EC8DB2' },
+    { id: 'hundred', name: '$100 Bill', cents: 10000, word: 'ONE HUNDRED', accent: '#5AA9E6' },
   ];
+  const BY_ID = Object.fromEntries(MONEY.map(m => [m.id, m]));
   const SPOKEN = {
-    penny: 'penny', nickel: 'nickel', dime: 'dime', quarter: 'quarter',
-    one: 'one dollar bill', five: 'five dollar bill', ten: 'ten dollar bill',
-    twenty: 'twenty dollar bill', fifty: 'fifty dollar bill', hundred: 'hundred dollar bill'
+    penny: ['penny', 'pennies'], nickel: ['nickel', 'nickels'], dime: ['dime', 'dimes'], quarter: ['quarter', 'quarters'],
+    one: ['one dollar bill', 'one dollar bills'], five: ['five dollar bill', 'five dollar bills'],
+    ten: ['ten dollar bill', 'ten dollar bills'], twenty: ['twenty dollar bill', 'twenty dollar bills'],
+    fifty: ['fifty dollar bill', 'fifty dollar bills'], hundred: ['hundred dollar bill', 'hundred dollar bills']
   };
 
+  // ---- State ----
+  let mode = 'count';                                   // 'count' or 'make'
   const counts = Object.fromEntries(MONEY.map(m => [m.id, 0]));
   const history = [];
-  let total = 0;            // in cents (avoids rounding errors)
-  let lastSpoken = 'zero dollars';
+  let total = 0;                                        // counting pile, in cents
   let lastChanged = null;
+  let makeCents = 0;                                    // amount typed in Make mode
+  let result = null;                                    // null | {pieces} | 'none'
+  const avail = Object.fromEntries(MONEY.map(m => [m.id, Infinity]));
+  let lastSpoken = '';
 
   // ---- Pictures ----
-  function shortLabel(m) { return m.coin ? m.cents + '¢' : '$' + (m.cents / 100); }
+  const shortLabel = m => m.coin ? m.cents + '¢' : '$' + (m.cents / 100);
 
   function coinSVG(m) {
     const r = 46 * m.mm / 24.26;
@@ -165,18 +212,14 @@
     const ink  = m.metal === 'copper' ? '#3B1A08' : '#1E2328';
     const reed = m.reeded ? `<circle cx="50" cy="50" r="${r - 1}" fill="none" stroke="${edge}" stroke-width="2.5" stroke-dasharray="1.2 1.2"/>` : '';
     return `<svg viewBox="0 0 100 100" role="img" aria-label="${m.name}">
-      <circle cx="50" cy="50" r="${r}" fill="url(#g-${m.metal})" stroke="${edge}" stroke-width="2"/>
-      ${reed}
+      <circle cx="50" cy="50" r="${r}" fill="url(#g-${m.metal})" stroke="${edge}" stroke-width="2"/>${reed}
       <circle cx="50" cy="50" r="${r * 0.8}" fill="none" stroke="${edge}" stroke-opacity="0.45" stroke-width="1.5"/>
       <text x="50" y="52" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif"
-            font-weight="900" font-size="${r * 0.62}" fill="${ink}">${m.cents}¢</text>
-    </svg>`;
+            font-weight="900" font-size="${r * 0.62}" fill="${ink}">${m.cents}¢</text></svg>`;
   }
-
   function billSVG(m) {
-    const n = m.cents / 100;
-    const big = n >= 100 ? 24 : 30;
-    return `<svg viewBox="0 0 200 90" role="img" aria-label="${m.name} bill">
+    const n = m.cents / 100, big = n >= 100 ? 24 : 30;
+    return `<svg viewBox="0 0 200 90" role="img" aria-label="${m.name}">
       <rect x="1.5" y="1.5" width="197" height="87" rx="6" fill="#DCE8D2" stroke="#2E5A34" stroke-width="3"/>
       <rect x="8" y="8" width="184" height="74" rx="3" fill="none" stroke="#2E5A34" stroke-width="1.5"/>
       <rect x="146" y="8" width="16" height="74" fill="${m.accent}"/>
@@ -186,35 +229,40 @@
       <text x="14" y="25" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#2E5A34">${n}</text>
       <text x="186" y="78" text-anchor="end" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#2E5A34">${n}</text>
       <text x="88" y="85" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7.5"
-            letter-spacing="1.5" fill="#2E5A34">${m.word} DOLLAR${n === 1 ? '' : 'S'}</text>
-    </svg>`;
+            letter-spacing="1.5" fill="#2E5A34">${m.word} DOLLAR${n === 1 ? '' : 'S'}</text></svg>`;
   }
   const pic = m => m.coin ? coinSVG(m) : billSVG(m);
 
   function tallySVG(n) {
-    const shown = Math.min(n, 20);
-    const groups = Math.ceil(shown / 5);
+    const shown = Math.min(n, 20), groups = Math.ceil(shown / 5);
     let lines = '';
     for (let g = 0; g < groups; g++) {
       const base = g * 34, k = Math.min(5, shown - g * 5);
-      for (let i = 0; i < Math.min(k, 4); i++) {
-        const x = base + 5 + i * 7;
-        lines += `<line x1="${x}" y1="3" x2="${x}" y2="27"/>`;
-      }
+      for (let i = 0; i < Math.min(k, 4); i++) { const x = base + 5 + i * 7; lines += `<line x1="${x}" y1="3" x2="${x}" y2="27"/>`; }
       if (k === 5) lines += `<line x1="${base}" y1="23" x2="${base + 30}" y2="7"/>`;
     }
     const w = Math.max(groups * 34, 1);
-    return `<span class="tally"><svg viewBox="0 0 ${w} 30">
-      <g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">${lines}</g></svg>${n > 20 ? '+' : ''}</span>`;
+    return `<span class="tally"><svg viewBox="0 0 ${w} 30"><g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">${lines}</g></svg>${n > 20 ? '+' : ''}</span>`;
   }
 
-  // ---- Money words & formatting ----
+  function cardHTML(m, n, pop) {
+    const layers = Array.from({ length: Math.min(n, 5) }, (_, i) =>
+      pic(m).replace('<svg ', `<svg class="${m.coin ? 'c' : 'b'}" style="left:${i * 7}px;top:${i * 5}px" `)).join('');
+    return `<div class="card${pop ? ' pop' : ''}">
+      <div class="stack ${m.coin ? 'sc' : 'sb'}">${layers}</div>
+      <div class="info">
+        <div class="cnt">${shortLabel(m)} × ${n}</div>
+        ${tallySVG(n)}
+        <div class="sub">${fmtSub(n * m.cents)}</div>
+      </div></div>`;
+  }
+
+  // ---- Money words ----
   const fmt = c => (c / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
   const fmtSub = c => c < 100 ? c + '¢' : fmt(c);
   function valueWords(c) {
     if (c < 100) return c === 1 ? '1 cent' : c + ' cents';
-    const d = c / 100;
-    return d === 1 ? '1 dollar' : d + ' dollars';
+    const d = c / 100; return d === 1 ? '1 dollar' : d + ' dollars';
   }
   function totalWords(c) {
     if (c === 0) return 'zero dollars';
@@ -224,6 +272,11 @@
     return parts.join(' and ');
   }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const pieceWords = (id, n) => n + ' ' + SPOKEN[id][n === 1 ? 0 : 1];
+  function listWords(arr) {
+    if (arr.length < 3) return arr.join(' and ');
+    return arr.slice(0, -1).join(', ') + ', and ' + arr[arr.length - 1];
+  }
 
   // ---- Speech ----
   let voice = null;
@@ -238,80 +291,202 @@
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     speechSynthesis.resume();
     const u = new SpeechSynthesisUtterance(text);
-    u.rate = SPEECH_RATE;
-    u.lang = 'en-US';
+    u.rate = SPEECH_RATE; u.lang = 'en-US';
     if (voice) u.voice = voice;
     speechSynthesis.speak(u);
   }
 
-  // ---- Drawing the screen ----
-  const pileEl = document.getElementById('pile');
-  const totalEl = document.getElementById('total');
-
-  function render() {
-    totalEl.textContent = fmt(total);
-    totalEl.classList.toggle('long', total >= 100000);
-    const used = MONEY.filter(m => counts[m.id] > 0);
-    if (!used.length) {
-      pileEl.innerHTML = '<div class="empty">' +
-        ('speechSynthesis' in window ? 'Tap money to add it to the pile' : 'No voice here: open in Chrome or Safari') + '</div>';
-      return;
+  // ---- Fewest-pieces solver ----
+  // No limits: biggest-first works for US money. With limits: exact search for the fewest pieces.
+  function solve(amount) {
+    if (MONEY.every(m => avail[m.id] === Infinity)) {
+      const res = {}; let left = amount;
+      for (let i = MONEY.length - 1; i >= 0; i--) {
+        const m = MONEY[i], n = Math.floor(left / m.cents);
+        if (n) { res[m.id] = n; left -= n * m.cents; }
+      }
+      return res;
     }
-    pileEl.innerHTML = used.map(m => {
-      const n = counts[m.id];
-      const layers = Array.from({ length: Math.min(n, 5) }, (_, i) =>
-        pic(m).replace('<svg ', `<svg class="${m.coin ? 'c' : 'b'}" style="left:${i * 7}px;top:${i * 5}px" `)).join('');
-      return `<div class="card${m.id === lastChanged ? ' pop' : ''}">
-        <div class="stack ${m.coin ? 'sc' : 'sb'}">${layers}</div>
-        <div class="info">
-          <div class="cnt">${m.coin ? shortLabel(m) : '$' + m.cents / 100} × ${n}</div>
-          ${tallySVG(n)}
-          <div class="sub">${fmtSub(n * m.cents)}</div>
-        </div>
-      </div>`;
-    }).join('');
-    const popped = pileEl.querySelector('.pop');
-    if (popped) popped.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const items = [];
+    for (let i = MONEY.length - 1; i >= 0; i--) {          // biggest first so ties favor big pieces
+      const m = MONEY[i];
+      let left = Math.min(avail[m.id], Math.floor(amount / m.cents)), k = 1;
+      while (left > 0) { const t = Math.min(k, left); items.push({ id: m.id, q: t, v: t * m.cents }); left -= t; k *= 2; }
+    }
+    const A = amount, BIG = 1e9, W = A + 1;
+    const dp = new Int32Array(W).fill(BIG); dp[0] = 0;
+    const took = new Uint8Array(items.length * W);
+    items.forEach((it, i) => {
+      const base = i * W;
+      for (let a = A; a >= it.v; a--) {
+        const c = dp[a - it.v] + it.q;
+        if (c < dp[a]) { dp[a] = c; took[base + a] = 1; }
+      }
+    });
+    if (dp[A] >= BIG) return null;
+    const res = {}; let a = A;
+    for (let i = items.length - 1; i >= 0; i--) {
+      if (took[i * W + a]) { res[items[i].id] = (res[items[i].id] || 0) + items[i].q; a -= items[i].v; }
+    }
+    return res;
+  }
+  const limited = () => MONEY.some(m => avail[m.id] !== Infinity);
+
+  // ---- Drawing ----
+  const topEl = document.getElementById('top'), pileEl = document.getElementById('pile'), padEl = document.getElementById('pad');
+
+  function renderTop() {
+    const amt = mode === 'count' ? total : makeCents;
+    const ctl = mode === 'count'
+      ? `<button class="ctl blue" data-k="undo" aria-label="Take one away">↩<small>Undo</small></button>
+         <button class="ctl blue" data-k="say" aria-label="Say the total">🔊<small>Total</small></button>
+         <button class="ctl red" data-k="clear" aria-label="Clear">C<small>Clear</small></button>
+         <button class="ctl purple" data-k="mode" aria-label="Switch to make an amount">🎯<small>Make $</small></button>`
+      : `<button class="ctl blue" data-k="erase" aria-label="Erase">⌫<small>Erase</small></button>
+         <button class="ctl blue" data-k="say" aria-label="Say it again">🔊<small>Say</small></button>
+         <button class="ctl red" data-k="clear" aria-label="Clear">C<small>Clear</small></button>
+         <button class="ctl purple" data-k="mode" aria-label="Switch to counting">🧮<small>Count</small></button>`;
+    topEl.innerHTML = `<div class="total" aria-live="polite">
+        <span class="label">${mode === 'count' ? 'Total' : 'Make'}</span>
+        <span id="total" class="${amt >= 100000 ? 'long' : ''}">${fmt(amt)}</span>
+      </div>${ctl}`;
   }
 
-  // Build the money buttons
-  document.getElementById('pad').innerHTML = MONEY.map(m => `
-    <button class="btn" data-k="${m.id}" aria-label="Add ${SPOKEN[m.id]}">
-      <span class="pic">${pic(m)}</span>
-      <span class="name">${m.coin ? m.name : '$' + m.cents / 100 + ' Bill'}</span>
-      <span class="val">${shortLabel(m)}</span>
-    </button>`).join('');
+  function renderPile() {
+    if (mode === 'count') {
+      const used = MONEY.filter(m => counts[m.id] > 0);
+      pileEl.innerHTML = used.length
+        ? used.map(m => cardHTML(m, counts[m.id], m.id === lastChanged)).join('')
+        : `<div class="empty">${'speechSynthesis' in window ? 'Tap money to add it to the pile' : 'No voice here: open in Chrome or Safari'}</div>`;
+    } else {
+      const lim = limited() ? '<div class="note">💵 Only using the money you have</div>' : '';
+      if (result === null) {
+        pileEl.innerHTML = `<div class="empty">Type an amount, then tap Show me
+          <small>${limited() ? '💵 Only using the money you have' : 'Using any money'}</small></div>`;
+      } else if (result === 'none') {
+        pileEl.innerHTML = `<div class="empty">Can't make exactly ${fmt(makeCents)}<small>with the money you have. Tap 💵 to change it.</small></div>`;
+      } else {
+        const used = MONEY.filter(m => result[m.id]).reverse();
+        const pieces = used.reduce((s, m) => s + result[m.id], 0);
+        pileEl.innerHTML = `<div class="head">To make <span>${fmt(makeCents)}</span>: ${pieces} piece${pieces === 1 ? '' : 's'}</div>${lim}` +
+          used.map(m => cardHTML(m, result[m.id], true)).join('');
+      }
+    }
+    const popped = pileEl.querySelector('.pop');
+    if (popped && mode === 'count') popped.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function renderPad() {
+    if (mode === 'count') {
+      padEl.className = 'pad';
+      padEl.innerHTML = MONEY.map(m => `
+        <button class="btn" data-k="${m.id}" aria-label="Add ${SPOKEN[m.id][0]}">
+          <span class="pic">${pic(m)}</span><span class="name">${m.name}</span><span class="val">${shortLabel(m)}</span>
+        </button>`).join('');
+    } else {
+      padEl.className = 'pad make';
+      const k = d => `<button class="key" data-k="d${d}">${d}</button>`;
+      padEl.innerHTML = [1, 2, 3, 4, 5].map(k).join('') +
+        `<button class="big blue" data-k="avail"><span class="ico">💵</span>Money I have<small>${limited() ? 'Limited' : 'Any'}</small></button>` +
+        [6, 7, 8, 9, 0].map(k).join('') +
+        `<button class="big green" data-k="show"><span class="ico">=</span>Show me</button>`;
+    }
+  }
+  const render = () => { renderTop(); renderPile(); renderPad(); };
+
+  // ---- "Money I have" sheet ----
+  const sheetEl = document.getElementById('sheet'), rowsEl = document.getElementById('rows');
+  function renderRows() {
+    rowsEl.innerHTML = MONEY.slice().reverse().map(m => {
+      const v = avail[m.id];
+      return `<div class="row${v === 0 ? ' off' : ''}">
+        <div class="rp">${pic(m)}</div>
+        <div class="rn">${m.name}</div>
+        <button class="red" data-k="dec:${m.id}" aria-label="Fewer ${SPOKEN[m.id][1]}">−</button>
+        <div class="rv">${v === Infinity ? 'Any' : v === 0 ? 'None' : v}</div>
+        <button class="green" data-k="inc:${m.id}" aria-label="More ${SPOKEN[m.id][1]}">+</button>
+        <button class="blue any" data-k="any:${m.id}" aria-label="Any number of ${SPOKEN[m.id][1]}">Any</button>
+      </div>`;
+    }).join('');
+  }
 
   // ---- Actions ----
   function press(k) {
-    const m = MONEY.find(x => x.id === k);
-    if (m) {
-      counts[m.id]++; total += m.cents; history.push(m.id); lastChanged = m.id;
-      render();
-      say(`${cap(SPOKEN[m.id])}. ${valueWords(m.cents)}. Total, ${totalWords(total)}.`);
-    } else if (k === 'undo') {
-      if (!history.length) { say('The pile is empty'); return; }
-      const id = history.pop(), um = MONEY.find(x => x.id === id);
-      counts[id]--; total -= um.cents; lastChanged = null;
-      render();
-      say(`Took away a ${SPOKEN[id]}. Total, ${totalWords(total)}.`);
-    } else if (k === 'say') {
-      say(`Total, ${totalWords(total)}.`);
+    // Sheet controls
+    if (k.includes(':')) {
+      const [act, id] = k.split(':'), v = avail[id];
+      if (act === 'inc') avail[id] = v === Infinity ? 1 : Math.min(v + 1, 999);
+      if (act === 'dec') avail[id] = v === Infinity ? 0 : Math.max(v - 1, 0);
+      if (act === 'any') avail[id] = Infinity;
+      renderRows(); return;
+    }
+    if (k === 'availAll') { MONEY.forEach(m => avail[m.id] = Infinity); renderRows(); say('Any money'); return; }
+    if (k === 'availPile') {
+      if (!total) { say('Your counting pile is empty'); return; }
+      MONEY.forEach(m => avail[m.id] = counts[m.id]); renderRows(); say('Using your counting pile'); return;
+    }
+    if (k === 'availDone') { sheetEl.classList.remove('open'); result = null; if (makeCents) press('show'); else render(); return; }
+    if (k === 'avail') { renderRows(); sheetEl.classList.add('open'); return; }
+
+    if (k === 'mode') {
+      mode = mode === 'count' ? 'make' : 'count'; lastChanged = null; render();
+      say(mode === 'make' ? 'Make an amount' : 'Count money'); return;
+    }
+    if (k === 'say') {
+      if (mode === 'count') say(`Total, ${totalWords(total)}.`);
+      else say(lastSpoken || totalWords(makeCents));
+      return;
+    }
+
+    if (mode === 'count') {
+      const m = BY_ID[k];
+      if (m) {
+        counts[m.id]++; total += m.cents; history.push(m.id); lastChanged = m.id;
+        render(); say(`${cap(SPOKEN[m.id][0])}. ${valueWords(m.cents)}. Total, ${totalWords(total)}.`);
+      } else if (k === 'undo') {
+        if (!history.length) { say('The pile is empty'); return; }
+        const id = history.pop(); counts[id]--; total -= BY_ID[id].cents; lastChanged = null;
+        render(); say(`Took away a ${SPOKEN[id][0]}. Total, ${totalWords(total)}.`);
+      } else if (k === 'clear') {
+        MONEY.forEach(x => counts[x.id] = 0); history.length = 0; total = 0; lastChanged = null;
+        render(); say('All clear. Zero dollars.');
+      }
+      return;
+    }
+
+    // Make mode: amounts are typed like a cash register (1-2-5 = $1.25)
+    if (k[0] === 'd' && k.length === 2) {
+      if (result !== null) { makeCents = 0; result = null; }
+      const next = makeCents * 10 + Number(k[1]);
+      if (next > MAX_CENTS) { say('That is too big'); return; }
+      makeCents = next; render(); say(totalWords(makeCents));
+    } else if (k === 'erase') {
+      result = null; makeCents = Math.floor(makeCents / 10); render(); say(totalWords(makeCents));
     } else if (k === 'clear') {
-      MONEY.forEach(x => counts[x.id] = 0); history.length = 0; total = 0; lastChanged = null;
-      render();
-      say('All clear. Zero dollars.');
+      makeCents = 0; result = null; render(); say('All clear');
+    } else if (k === 'show') {
+      if (!makeCents) { say('Type an amount first'); return; }
+      const res = solve(makeCents);
+      if (!res) {
+        result = 'none'; render();
+        say(`You can't make exactly ${totalWords(makeCents)} with the money you have.`);
+        return;
+      }
+      result = res; render();
+      const parts = MONEY.filter(m => res[m.id]).reverse().map(m => pieceWords(m.id, res[m.id]));
+      const pieces = Object.values(res).reduce((a, b) => a + b, 0);
+      say(`To make ${totalWords(makeCents)}, use ${listWords(parts)}. That's ${pieces} piece${pieces === 1 ? '' : 's'}.`);
     }
   }
 
-  // Speech needs a full tap ("click") on phones and tablets
-  document.querySelectorAll('button').forEach(btn => {
-    btn.addEventListener('click', () => { press(btn.dataset.k); btn.blur(); });
-    btn.addEventListener('pointerdown', () => btn.classList.add('pressed'));
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev =>
-      btn.addEventListener(ev, () => btn.classList.remove('pressed')));
+  // One listener for every button. "click" is what unlocks speech on phones/tablets.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[data-k]');
+    if (b) { press(b.dataset.k); b.blur(); }
   });
-
+  document.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) b.classList.add('pressed'); });
+  ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () =>
+    document.querySelectorAll('.pressed').forEach(b => b.classList.remove('pressed'))));
   document.addEventListener('gesturestart', e => e.preventDefault());
   document.addEventListener('dblclick', e => e.preventDefault());
 
